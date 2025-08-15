@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lord Ganesh Chanda Book</title>
+
+  <!-- html2pdf (used to generate PDF from the print-styled DOM) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <style>
+    :root{
+      --bg:#0f172a;--card:#111827;--muted:#1f2937;--text:#e5e7eb;--sub:#9ca3af;
+      --accent:#f59e0b;--accent-2:#22c55e;--danger:#ef4444;--shadow:0 10px 25px rgba(0,0,0,.35);--radius:18px
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Ubuntu,Arial,sans-serif;
+      background:radial-gradient(70% 60% at 10% 10%, #1e293b 0%, #0b1020 60%, #060913 100%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    .container{max-width:1100px;margin:0 auto;padding:20px 16px 80px}
+    header{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+      background:conic-gradient(from 0deg, #f59e0b, #fbbf24, #fde68a, #f59e0b);
+      box-shadow:var(--shadow);
+    }
+    .om-icon{
+      font-size:20px;color:#b7830b;filter:drop-shadow(0 2px 6px rgba(245,158,11,0.25));
+      display:inline-block;line-height:1;
+    }
+    .brand h1{font-size:1.15rem;margin:0;display:flex;gap:8px;align-items:center}
+    .brand p{margin:0;color:var(--sub);font-size:.9rem}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;backdrop-filter:blur(6px)}
+    .grid{display:grid;gap:14px}
+    @media (min-width:900px){.grid{grid-template-columns:360px 1fr;align-items:start}}
+    label{display:block;margin:10px 2px 6px;font-size:.9rem;color:var(--sub)}
+    input,select,textarea{width:100%;padding:12px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:var(--card);color:var(--text);outline:none}
+    textarea{min-height:64px;resize:vertical}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    button{padding:10px 12px;border:none;border-radius:12px;color:#0b0b0b;font-weight:600;cursor:pointer;box-shadow:var(--shadow)}
+    .primary{background:var(--accent)}
+    .neutral{background:#a3a3a3}
+    .danger{background:var(--danger);color:#fff}
+    .success{background:var(--accent-2)}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .toolbar input[type="search"]{max-width:260px}
+    .pill{padding:8px 12px;border-radius:999px;background:var(--muted);color:var(--text);font-size:.9rem}
+    table{width:100%;border-collapse:separate;border-spacing:0 10px}
+    thead th{color:var(--sub);font-weight:600;text-align:left;font-size:.9rem}
+    tbody tr{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.08)}
+    tbody td{padding:10px;border-top:1px solid rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06);font-size:.95rem}
+    tbody tr td:first-child{border-left:1px solid rgba(255,255,255,0.06);border-top-left-radius:12px;border-bottom-left-radius:12px}
+    tbody tr td:last-child{border-right:1px solid rgba(255,255,255,0.06);border-top-right-radius:12px;border-bottom-right-radius:12px}
+    .right{text-align:right}
+    .muted{color:var(--sub)}
+    .chip{display:inline-block;padding:4px 8px;border-radius:999px;background:#1e293b;color:#cbd5e1;font-size:.75rem}
+    .footer{position:fixed;inset:auto 0 0 0;background:rgba(2,6,23,0.75);backdrop-filter:blur(6px);border-top:1px solid rgba(255,255,255,.08)}
+    .footer .inner{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    td .btn-sm{padding:6px 8px;border-radius:8px;font-size:.85rem;margin-left:6px}
+    @media (max-width:700px){.row{grid-template-columns:1fr}.brand h1{font-size:1rem}.logo{width:40px;height:40px}}
+    /* watermark behind only table: use embedded SVG data URI (no external URL). */
+    .table-wrap{position:relative;overflow:visible}
+    .watermark-layer{
+      position:absolute;inset:0;z-index:0;pointer-events:none;
+      background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='64' fill='rgba(218,165,32,0.10)'%3E%E0%A5%90%3C/text%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-position: center;
+      opacity:1;
+    }
+    .table-wrap table{position:relative;z-index:1}
+
+    /* PRINT STYLES (for window.print or html2pdf conversion) */
+    /* We'll create a print-specific stylesheet inside the generated print HTML to control layout precisely.
+       Below is a minimal print hint for the main page (so printed page from main window behaves as well). */
+    @media print {
+      body { background: white; color: #000 }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><span class="om-icon" aria-hidden="true">ॐ</span></div>
+        <div>
+          <h1>Matha Youth Association</h1>
+        
+        </div>
+      </div>
+      <div class="pill" id="today"></div>
+    </header>
+
+    <div class="grid">
+      <section class="card" aria-labelledby="formTitle">
+        <h2 id="formTitle" style="margin:6px 2px 2px">Add / Edit Entry</h2>
+        <form id="entryForm">
+          <label for="name">Donor Name *</label>
+          <input id="name" name="name" type="text" required placeholder="e.g., Ramesh Kumar" />
+          <div class="row">
+            <div>
+              <label for="amount">Amount (₹) *</label>
+              <input id="amount" name="amount" type="number" min="0" step="1" required placeholder="e.g., 501" />
+            </div>
+            <div>
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" placeholder="e.g., 98765 43210" />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="mode">Mode</label>
+              <select id="mode" name="mode">
+                <option>Cash</option>
+                <option>UPI</option>
+                <option>Bank Transfer</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="date">Date</label>
+              <input id="date" name="date" type="date" />
+            </div>
+          </div>
+          <label for="notes">Notes</label>
+          <textarea id="notes" name="notes" placeholder="e.g., For decoration, address, etc."></textarea>
+          <div class="actions">
+            <button type="submit" class="primary" id="saveBtn">Add Entry</button>
+            <button type="button" class="neutral" id="resetBtn">Clear</button>
+            <button type="button" class="primary" id="printBtn" title="Print all donor details">Print</button>
+            <button type="button" class="success" id="downloadPdf">Download PDF</button>
+            <button type="button" class="danger" id="clearAllBtn" title="Delete all entries">Clear All</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="listTitle">
+        <h2 id="listTitle" style="margin:6px 2px 10px">Entries</h2>
+        <div class="toolbar" style="margin-bottom:10px">
+          <input id="q" type="search" placeholder="Search name / phone / notes" />
+          <select id="sortBy">
+            <option value="new">Newest first</option>
+            <option value="amtDesc">Amount: High → Low</option>
+            <option value="amtAsc">Amount: Low → High</option>
+            <option value="name">Name A → Z</option>
+          </select>
+        </div>
+        <div class="table-wrap" id="tableWrap">
+          <div class="watermark-layer" aria-hidden="true"></div>
+          <div style="overflow:auto">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:44px">#</th>
+                  <th>Name</th>
+                  <th>Amount</th>
+                  <th>Phone</th>
+                  <th>Mode</th>
+                  <th>Date</th>
+                  <th>Notes</th>
+                  <th class="right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="inner">
+      <div>Total Donors: <strong id="count">0</strong> • Total Amount: <strong id="total">₹0</strong></div>
+      <div class="muted" id="autosave">Saved ✓</div>
+    </div>
+  </footer>
+
+  <script>
+    // ---------- Storage & helpers ----------
+    const KEY='ganeshChandaEntries.v1';
+    const $=(s,c=document)=>c.querySelector(s);
+    const todayEl=$('#today');
+    const tbody=$('#tbody');
+    const countEl=$('#count');
+    const totalEl=$('#total');
+    const autosaveEl=$('#autosave');
+    const form=$('#entryForm');
+    const saveBtn=$('#saveBtn');
+    const resetBtn=$('#resetBtn');
+    const clearAllBtn=$('#clearAllBtn');
+    const q=$('#q');
+    const sortBy=$('#sortBy');
+    const downloadBtn=$('#downloadPdf');
+    const printBtn=$('#printBtn');
+    const tableWrap = document.getElementById('tableWrap');
+    let entries=load();
+    let editingId=null;
+
+    function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+    function save(){localStorage.setItem(KEY,JSON.stringify(entries));autosaveTick()}
+    function autosaveTick(){autosaveEl.textContent='Saved ✓';autosaveEl.style.color='#22c55e';setTimeout(()=>{autosaveEl.textContent='Saved ✓';autosaveEl.style.color='#9ca3af'},1200)}
+    function formatMoney(n){return new Intl.NumberFormat('en-IN',{maximumFractionDigits:0}).format(n)}
+    function formatDate(iso){if(!iso) return ''; const d=new Date(iso); return d.toLocaleDateString('en-IN',{year:'numeric',month:'short',day:'2-digit'})}
+    function escapeHtml(str){return(String(str||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#039;'}[c])))}
+
+    // ---------- Render ----------
+    function render(){
+      const term=q.value.trim().toLowerCase();
+      let list=entries.filter(e=>{
+        if(!term) return true;
+        return ((e.name||'').toLowerCase().includes(term) ||
+                (e.phone||'').toLowerCase().includes(term) ||
+                (e.notes||'').toLowerCase().includes(term) ||
+                (e.mode||'').toLowerCase().includes(term));
+      });
+
+      switch(sortBy.value){
+        case 'amtDesc': list.sort((a,b)=>(b.amount||0)-(a.amount||0)); break;
+        case 'amtAsc':  list.sort((a,b)=>(a.amount||0)-(b.amount||0)); break;
+        case 'name':    list.sort((a,b)=> (a.name||'').localeCompare(b.name||'')); break;
+        default:        list.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+      }
+
+      tbody.innerHTML='';
+      list.forEach((e, idx)=>{
+        const tr=document.createElement('tr');
+        tr.innerHTML = `
+          <td class="muted">${idx+1}</td>
+          <td>${escapeHtml(e.name)}</td>
+          <td><strong>₹${formatMoney(e.amount||0)}</strong></td>
+          <td class="muted">${escapeHtml(e.phone||'')}</td>
+          <td><span class="chip">${escapeHtml(e.mode||'')}</span></td>
+          <td class="muted">${formatDate(e.date||e.createdAt)}</td>
+          <td class="muted">${escapeHtml(e.notes||'')}</td>
+          <td class="right">
+            <button class="primary btn-sm" data-action="edit" data-id="${e.id}">Edit</button>
+            <button class="neutral btn-sm" data-action="print" data-id="${e.id}">Print</button>
+            <button class="danger btn-sm" data-action="del" data-id="${e.id}">Delete</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const total=list.reduce((s,e)=>s+(Number(e.amount)||0),0);
+      countEl.textContent = list.length;
+      totalEl.textContent = '₹' + formatMoney(total);
+    }
+
+    // ---------- Form submit ----------
+    form.addEventListener('submit', ev=>{
+      ev.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      const amount = Number(data.amount);
+      if(!data.name || !Number.isFinite(amount)){ alert('Please enter a valid Name and Amount.'); return; }
+      if(editingId){
+        const idx = entries.findIndex(x=>x.id===editingId);
+        if(idx>-1){
+          entries[idx] = {...entries[idx], ...data, amount, date: data.date || entries[idx].date};
+        }
+        editingId = null;
+        saveBtn.textContent = 'Add Entry';
+      } else {
+        entries.push({
+          id: crypto.randomUUID(),
+          name: data.name.trim(),
+          amount,
+          phone: (data.phone||'').trim(),
+          mode: data.mode,
+          notes: (data.notes||'').trim(),
+          date: data.date || new Date().toISOString(),
+          createdAt: Date.now()
+        });
+      }
+      save(); form.reset(); $('#name').focus(); render();
+    });
+
+    resetBtn.addEventListener('click', ()=>{ form.reset(); editingId=null; saveBtn.textContent='Add Entry'; });
+
+    clearAllBtn.addEventListener('click', ()=>{
+      if(!entries.length){ alert('Nothing to clear.'); return; }
+      if(confirm('This will permanently delete ALL entries saved in this browser. Continue?')){
+        entries = []; save(); render();
+      }
+    });
+
+    q.addEventListener('input', render);
+    sortBy.addEventListener('change', render);
+
+    // ---------- table actions ----------
+    tbody.addEventListener('click', e=>{
+      const btn = e.target.closest('button');
+      if(!btn) return;
+      const id = btn.getAttribute('data-id');
+      const action = btn.getAttribute('data-action');
+      const idx = entries.findIndex(x=>x.id===id);
+      if(idx < 0) return;
+      if(action === 'del'){
+        if(confirm('Delete this entry?')){ entries.splice(idx,1); save(); render(); }
+      } else if(action === 'edit'){
+        const item = entries[idx];
+        $('#name').value = item.name || '';
+        $('#amount').value = item.amount || '';
+        $('#phone').value = item.phone || '';
+        $('#mode').value = item.mode || 'Cash';
+        $('#date').value = item.date ? new Date(item.date).toISOString().slice(0,10) : '';
+        $('#notes').value = item.notes || '';
+        editingId = id; saveBtn.textContent = 'Update Entry';
+        window.scrollTo({top:0,behavior:'smooth'}); $('#name').focus();
+      } else if(action === 'print'){
+        const item = entries[idx];
+        printSingleEntry(item);
+      }
+    });
+
+    // ---------- print & PDF helpers (vertical layout, watermark, page-breaks) ----------
+    // We will build a standalone HTML string (including CSS) and either open in new window to print,
+    // or insert into DOM and call html2pdf to generate a PDF (so Om glyph and watermark are preserved).
+
+    // embedded SVG Om data uri (percent-encoded) to avoid external images
+    const omSvgPercent = "%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='64' fill='%23daa520'%3E%E0%A5%90%3C/text%3E%3C/svg%3E";
+    const watermarkCss = `
+      .watermark { position:absolute; inset:0; pointer-events:none; background-image:url("data:image/svg+xml;utf8,${omSvgPercent}"); background-repeat:repeat; opacity:0.08; z-index:0; }
+      .print-table { position:relative; z-index:1; background:transparent; }
+    `;
+
+    // Create HTML for list (list = array of entries) - vertical layout
+    function buildPrintHtml(list, opts={single:false}){
+      const total = list.reduce((s,e)=>s+(Number(e.amount)||0),0);
+      const printedAt = new Date().toLocaleString('en-IN',{weekday:'short',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+      // print CSS
+      const css = `
+        <style>
+          @page { size: A4 portrait; margin: 12mm; }
+          html,body{height:100%;margin:0;padding:0;font-family: Arial, Helvetica, sans-serif;color:#000;background:#fff}
+          .page{padding:8mm 6mm}
+          header{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:6px}
+          .om-print{font-size:28px;color:#b7830b;margin-right:6px;display:inline-block}
+          h1{font-size:16px;margin:0}
+          .meta{font-size:11px;color:#333;text-align:center;margin-top:4px;margin-bottom:8px}
+          .watermark { position:absolute; inset:0; pointer-events:none; background-image:url("data:image/svg+xml;utf8,${omSvgPercent}"); background-repeat:repeat; opacity:0.06; z-index:0; background-position: center; }
+          .wrap{position:relative}
+          .record{position:relative;margin:10px 0;padding:10px;border:1px solid #ddd;background:#fff;box-shadow:none; page-break-inside:avoid}
+          table{width:100%;border-collapse:collapse;font-size:12px}
+          td{padding:6px 8px;border-bottom:1px solid #eee}
+          td.label{font-weight:700;color:#b36b00;width:35%}
+          .footer-note{margin-top:10px;text-align:center;font-weight:700}
+          /* page break after every 3 records */
+          .record:nth-of-type(3n){page-break-after:always}
+        </style>
+      `;
+      // build body
+      let body = `<div class="page"><div class="wrap">`;
+      body += `<div class="watermark" aria-hidden="true"></div>`;
+      body += `<header><span class="om-print">ॐ</span><h1>Lord Ganesh Chanda Book</h1></header>`;
+      body += `<div class="meta">Printed: ${printedAt}</div>`;
+      // each record vertical
+      list.forEach((e,i)=>{
+        body += `<div class="record">`;
+        body += `<table class="print-table">`;
+        body += `<tr><td class="label">S.No</td><td>${i+1}</td></tr>`;
+        body += `<tr><td class="label">Name</td><td>${escapeHtml(e.name)}</td></tr>`;
+        body += `<tr><td class="label">Amount</td><td>₹${formatMoney(e.amount||0)}</td></tr>`;
+        body += `<tr><td class="label">Phone</td><td>${escapeHtml(e.phone||'')}</td></tr>`;
+        body += `<tr><td class="label">Mode</td><td>${escapeHtml(e.mode||'')}</td></tr>`;
+        body += `<tr><td class="label">Date</td><td>${formatDate(e.date||e.createdAt)}</td></tr>`;
+        body += `<tr><td class="label">Notes</td><td>${escapeHtml(e.notes||'')}</td></tr>`;
+        body += `</table>`;
+        body += `</div>`;
+      });
+      body += `<div style="margin-top:6px;font-size:13px"><strong>Total Donors:</strong> ${list.length} &nbsp;&nbsp; <strong>Total Amount:</strong> ₹${formatMoney(total)}</div>`;
+      body += `<div class="footer-note">🙏 Thank you for the contribution 🙏</div>`;
+      body += `</div></div>`;
+      return `<!doctype html><html><head><meta charset="utf-8"><title>Print - Ganesh Chanda Book</title>${css}</head><body>${body}</body></html>`;
+    }
+
+    // ---------- Print single entry ----------
+    function printSingleEntry(item){
+      const html = buildPrintHtml([item], {single:true});
+      const w = window.open('','_blank','width=900,height=800');
+      w.document.open();
+      w.document.write(html);
+      w.document.close();
+      w.onload = ()=>{ setTimeout(()=>{ w.focus(); w.print(); }, 200); };
+      // fallback
+      setTimeout(()=>{ try{ w.focus(); w.print(); }catch(e){} }, 800);
+    }
+
+    // ---------- Print all (respects current search/sort) ----------
+    printBtn.addEventListener('click', ()=>{
+      if(!entries.length){ alert('No entries to print.'); return; }
+      const term=q.value.trim().toLowerCase();
+      let list = entries.filter(e=>{
+        if(!term) return true;
+        return ((e.name||'').toLowerCase().includes(term) ||
+                (e.phone||'').toLowerCase().includes(term) ||
+                (e.notes||'').toLowerCase().includes(term) ||
+                (e.mode||'').toLowerCase().includes(term));
+      });
+      switch(sortBy.value){
+        case 'amtDesc': list.sort((a,b)=>(b.amount||0)-(a.amount||0)); break;
+        case 'amtAsc':  list.sort((a,b)=>(a.amount||0)-(b.amount||0)); break;
+        case 'name':    list.sort((a,b)=> (a.name||'').localeCompare(b.name||'')); break;
+        default:        list.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+      }
+      const html = buildPrintHtml(list, {single:false});
+      const w = window.open('','_blank','width=1000,height=900');
+      w.document.open();
+      w.document.write(html);
+      w.document.close();
+      w.onload = ()=>{ setTimeout(()=>{ w.focus(); w.print(); }, 300); };
+      setTimeout(()=>{ try{ w.focus(); w.print(); }catch(e){} }, 900);
+    });
+
+    // ---------- Download PDF (uses html2pdf) ----------
+    downloadBtn.addEventListener('click', async ()=>{
+      if(!entries.length){ alert('No entries to export.'); return; }
+      const prev = downloadBtn.textContent;
+      downloadBtn.textContent = 'Preparing PDF…';
+      downloadBtn.disabled = true;
+      try{
+        // prepare list respecting current filters & sort
+        const term=q.value.trim().toLowerCase();
+        let list = entries.filter(e=>{
+          if(!term) return true;
+          return ((e.name||'').toLowerCase().includes(term) ||
+                  (e.phone||'').toLowerCase().includes(term) ||
+                  (e.notes||'').toLowerCase().includes(term) ||
+                  (e.mode||'').toLowerCase().includes(term));
+        });
+        switch(sortBy.value){
+          case 'amtDesc': list.sort((a,b)=>(b.amount||0)-(a.amount||0)); break;
+          case 'amtAsc':  list.sort((a,b)=>(a.amount||0)-(b.amount||0)); break;
+          case 'name':    list.sort((a,b)=> (a.name||'').localeCompare(b.name||'')); break;
+          default:        list.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+        }
+
+        // build print HTML and convert
+        const html = buildPrintHtml(list, {single:false});
+
+        // create temporary container to feed to html2pdf
+        const temp = document.createElement('div');
+        temp.style.position='fixed'; temp.style.left='-9999px'; temp.style.top='-9999px';
+        temp.innerHTML = html;
+        document.body.appendChild(temp);
+
+        // options for html2pdf
+        const opt = {
+          margin: [10/25.4, 12/25.4, 10/25.4, 12/25.4], // mm -> inches (approx)
+          filename: 'Ganesh_Chanda_Book.pdf',
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+
+        // generate and save
+        await html2pdf().set(opt).from(temp).save();
+
+        // cleanup
+        document.body.removeChild(temp);
+      }catch(err){
+        console.error(err);
+        alert('Failed to generate PDF: '+(err && err.message || err));
+      }finally{
+        downloadBtn.textContent = prev;
+        downloadBtn.disabled = false;
+      }
+    });
+
+    // ---------- Init ----------
+    todayEl.textContent = new Date().toLocaleString('en-IN',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});
+    render();
+  </script>
+</body>
+</html>
